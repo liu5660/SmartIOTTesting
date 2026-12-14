@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 // SPDX-License-Identifier: MIT
-=======
->>>>>>> upstream/main
 pragma solidity ^0.8.0;
 
 contract EnergyData {
@@ -12,6 +9,7 @@ string humidity;
 string weight; 
 string gas;
 string dataHash;
+string status;
 uint256 receivedAt;
 }
 
@@ -23,6 +21,7 @@ string humidity,
 string weight,
 string gas,
 string dataHash,
+string status,
 uint256 receivedAt
 );
 
@@ -31,7 +30,8 @@ string memory _deviceId,
 string memory _humidity,
 string memory _weight,
 string memory _gas,
-string memory _dataHash
+string memory _dataHash,
+string memory _status
 ) public {
 
 Record memory newRecord = Record({
@@ -40,28 +40,25 @@ humidity: _humidity,
 weight: _weight,
 gas: _gas,
 dataHash: _dataHash,
+status: _status,
 receivedAt: block.timestamp
 });
 
 records.push(newRecord);
 
-emit DataStored(_deviceId, _humidity, _weight, _gas, _dataHash, block.timestamp);
+emit DataStored(_deviceId, _humidity, _weight, _gas, _dataHash, _status, block.timestamp);
 }
 
 function getRecord(uint256 index)
 public
 view
-returns (string memory, string memory, string memory, string memory, string memory, uint256)
+returns (string memory, string memory, string memory, string memory, string memory, string memory, uint256)
 {
 Record memory r = records[index];
-return (r.deviceId, r.humidity, r.weight, r.gas, r.dataHash, r.receivedAt);
+return (r.deviceId, r.humidity, r.weight, r.gas, r.dataHash, r.status, r.receivedAt);
 }
 
 function getCount() public view returns (uint256) {
 return records.length;
 }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> upstream/main
